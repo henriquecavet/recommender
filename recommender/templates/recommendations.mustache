@@ -1,0 +1,101 @@
+{{! File: local/recommender/templates/recommendations.mustache }}
+
+<style>
+.local-recommender-card {
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all 0.25s ease-in-out;
+    border: none;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+}
+
+.local-recommender-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.local-recommender-image {
+    height: 200px;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.local-recommender-card:hover .local-recommender-image {
+    transform: scale(1.05);
+}
+
+.local-recommender-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.local-recommender-summary {
+    font-size: .9rem;
+    color: #666;
+    min-height: 55px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.local-recommender-btn {
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-weight: 500;
+    background: #0068d9;
+    border: none;
+    transition: all .25s ease;
+}
+
+.local-recommender-btn:hover {
+    background: #004fa8;
+    transform: translateY(-2px);
+}
+</style>
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-center">Cursos recomendados para você</h2>
+
+    {{#hascourses}}
+    <div class="row justify-content-center">
+
+        {{#courses}}
+        <div class="col-lg-4 col-md-6 col-sm-10 mb-4">
+            <div class="card local-recommender-card h-100">
+
+                <img src="{{image}}" class="local-recommender-image">
+
+                <div class="card-body">
+                    <h5 class="local-recommender-title">{{name}}</h5>
+
+                    <p class="local-recommender-summary">
+                        {{{summary}}}
+                    </p>
+                </div>
+
+                <div class="card-footer text-center bg-white border-0 pb-3">
+                    <a href="{{url}}" class="btn btn-primary local-recommender-btn">
+                        Acessar curso
+                    </a>
+                </div>
+            </div>
+        </div>
+        {{/courses}}
+
+    </div>
+    {{/hascourses}}
+
+    {{^hascourses}}
+        <p class="text-center text-muted mt-4">Nenhum curso recomendado no momento.</p>
+    {{/hascourses}}
+
+</div>
